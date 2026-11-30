@@ -1,0 +1,83 @@
+classDiagram
+    namespace SceneControl {
+        class TitleSceneController
+        class ResultSceneController
+        class GameSceneController
+    }
+    namespace GameControl {
+        class GameController {
+            Init() void
+            Update() void
+        }
+        class MoneyManager
+    }
+    namespace PlayerControl {
+        class Player
+        class PlayerMover
+        class PlayerBrain
+        class PlayerIntention
+    }
+    namespace Customers {
+        class Customer
+        class CustomerData {
+            OrderData CustomerOrderData
+        }
+        class OrderData {
+            List~MenuData~ MenuOrderList
+        }
+        class MenuData {
+            List~DishData~ DishMenuList
+        }
+    }
+    namespace Dishes {
+        class Dish
+        class DishData
+    }
+    namespace UIs {
+        namespace MenuUIs {
+            class MenuUI
+        }
+        namespace CustomerUIs {
+            class CustomerUI
+        }
+        namespace GameUIs {
+            class GameUI
+        }
+    }
+    namespace Chefs {
+        class Chef
+        class PitchCalculator
+        class PitchRenderer
+    }
+    namespace PhysicsItems {
+        class PhysicsItem
+    }
+    namespace Tips {
+        class Tip
+    }
+    namespace TitleScenes {
+        class TitleController
+    }
+    namespace ResultScenes {
+        class ResultController
+    }
+    Player *-- PlayerMover
+    Player *-- PlayerBrain
+    Player *-- PlayerIntention
+
+    GameController --> MoneyManager
+    GameSceneController --> GameController
+    TitleSceneController --> TitleController
+    ResultSceneController --> ResultController
+    GameController --> Player
+    GameController --> Customer
+    GameController --> Chef
+    CustomerData o-- OrderData
+    OrderData o-- MenuData
+    Customer o-- CustomerData
+    Dish o-- DishData
+    Chef o-- PitchCalculator
+    Chef o-- PitchRenderer
+    Chef --> Dish : 生成
+    Chef --> PhysicsItem : 生成
+    Customer --> Tip : 生成
